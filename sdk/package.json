@@ -19,7 +19,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@reality.eth/contracts": "^3.2.30",
+    "@reality.eth/contracts": "3.2.34",
     "@reality.eth/reality-eth-lib": "^3.4.34",
     "viem": "^2.0.0"
   },

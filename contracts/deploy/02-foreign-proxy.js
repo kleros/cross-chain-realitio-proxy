@@ -1,5 +1,6 @@
 const { FOREIGN_CHAIN_IDS, arbitrators, courts, wNatives } = require("./shared");
 const arbitrumProxy = require("./foreign/arbitrum.js");
+const bscProxy = require("./foreign/bsc.js");
 const gnosisProxy = require("./foreign/gnosis.js");
 const optimismProxy = require("./foreign/optimism.js");
 const polygonProxy = require("./foreign/polygon.js");
@@ -10,18 +11,21 @@ const winnerMultiplier = 3000;
 const loserMultiplier = 7000;
 const loserAppealPeriodMultiplier = 5000;
 
-async function getHomeDeployments({ companionNetworks, homeNetworkName, homeChainId }) {
-  let homeNetwork;
-  for await (const [key, network] of Object.entries(companionNetworks))
-    if (key.startsWith("home") && String(await network.getChainId()) === String(homeChainId)) homeNetwork = network;
-  if (!homeNetwork) throw new Error(`Home network ${homeNetworkName} not configured correctly`);
+async function getHomeDeployments({ network, companionNetworks, homeNetworkName, homeChainId }) {
+  const homeAlias = Object.keys(network.companionNetworks).find(
+    (alias) => alias.startsWith("home") && network.companionNetworks[alias] === homeNetworkName
+  );
+  const homeNetwork = companionNetworks[homeAlias];
+  if (!homeNetwork || String(await homeNetwork.getChainId()) !== String(homeChainId)) {
+    throw new Error(`Home network ${homeNetworkName} not configured correctly`);
+  }
   return homeNetwork.deployments;
 }
 
 async function deployForeignProxy({ deployments, getChainId, ethers, companionNetworks, config, network }) {
   const homeNetworkName = process.env.HOME_NETWORK;
   if (!homeNetworkName) throw new Error("HOME_NETWORK environment variable must be set");
-  const proxyConfigs = [arbitrumProxy, gnosisProxy, optimismProxy, polygonProxy, zksyncProxy];
+  const proxyConfigs = [arbitrumProxy, bscProxy, gnosisProxy, optimismProxy, polygonProxy, zksyncProxy];
   const proxyConfig = proxyConfigs.find((config) => config.supportedHomeChains.includes(homeNetworkName));
   if (!proxyConfig) {
     throw new Error(`No foreign proxy configuration supports home network ${homeNetworkName}`);
@@ -38,11 +42,13 @@ async function deployForeignProxy({ deployments, getChainId, ethers, companionNe
   const homeProxyName = proxyConfig.getHomeProxyName(homeNetworkName);
   const homeChainId = config.networks[homeNetworkName].chainId;
   const homeDeployments = await getHomeDeployments({
+    network,
     companionNetworks,
     homeNetworkName,
     homeChainId,
   });
-  const homeProxy = await homeDeployments.get(homeProxyName).then((homeProxy) => homeProxy.address);
+  const homeDeployment = await homeDeployments.get(homeProxyName);
+  const homeProxy = homeDeployment.address;
 
   const foreignProxy = await proxyConfig.deployForeignProxy({
     deploy,

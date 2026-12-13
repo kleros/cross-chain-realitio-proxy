@@ -43,6 +43,12 @@
     "metaevidence:arbitrum": "hardhat generate-metaevidence --deployment arbitrum",
     "metaevidence:polygon": "hardhat generate-metaevidence --deployment polygon",
     "deploy:chiado:home": "hardhat deploy --network chiado --tags HomeChain",
+    "deploy:bscTestnet:home": "hardhat deploy --network bscTestnet --tags HomeChain",
+    "deploy:bscTestnet:foreign": "HOME_NETWORK=bscTestnet hardhat deploy --network sepolia --tags ForeignChain",
+    "deploy:bscTestnet": "yarn deploy:bscTestnet:home && yarn deploy:bscTestnet:foreign",
+    "deploy:bsc:home": "hardhat deploy --network bsc --tags HomeChain",
+    "deploy:bsc:foreign": "HOME_NETWORK=bsc hardhat deploy --network mainnet --tags ForeignChain",
+    "deploy:bsc": "yarn deploy:bsc:home && yarn deploy:bsc:foreign",
     "deploy:chiado:foreign": "HOME_NETWORK=chiado hardhat deploy --network sepolia --tags ForeignChain",
     "deploy:chiado": "yarn deploy:chiado:home && yarn deploy:chiado:foreign",
     "deploy:unichainSepolia:home": "hardhat deploy --network unichainSepolia --tags HomeChain",
@@ -124,8 +130,13 @@
     "@kleros/dispute-resolver-interface-contract-0.7": "npm:@kleros/dispute-resolver-interface-contract@^2.0.0",
     "@kleros/dispute-resolver-interface-contract-0.8": "npm:@kleros/dispute-resolver-interface-contract@^8.0.0",
     "@kleros/ethereum-libraries": "^7.0.0",
+    "@layerzerolabs/lz-evm-messagelib-v2": "3.0.168",
+    "@layerzerolabs/lz-evm-protocol-v2": "3.0.168",
+    "@layerzerolabs/oapp-evm": "0.4.1",
     "@matterlabs/zksync-contracts": "^0.6.1",
+    "@openzeppelin/contracts": "4.9.6",
     "dotenv": "^16.4.7",
+    "solidity-bytes-utils": "0.8.4",
     "viem": "^2.38.3"
   }
 }

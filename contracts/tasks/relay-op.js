@@ -4,6 +4,7 @@ const {
   createPublicClient,
   createWalletClient,
   http,
+  parseAbi
 } = require("viem");
 
 const { privateKeyToAccount } = require("viem/accounts");
@@ -108,9 +109,14 @@ task("relay-op", "Relays a withdrawal on OP Stack")
       });*/
 
       console.log("Finalizing withdrawal...");
-      await l1Wallet.finalizeWithdrawal({
-        targetChain: l2Wallet.chain,
-        withdrawal,
+      await l1Wallet.writeContract({
+        address: chain.l2.contracts.portal[chain.l1.id].address,
+        abi: parseAbi([
+          "function finalizeWithdrawalTransaction((uint256 nonce, address sender, address target, uint256 value, uint256 gasLimit, bytes data) withdrawal)",
+        ]),
+        functionName: "finalizeWithdrawalTransaction",
+        args: [withdrawal],
+        gas: 7_000_000n, // Include overhead for the Portal and Messenger.
       });
       console.log("Done ✅");
     } else if (status === "waiting-to-finalize") {

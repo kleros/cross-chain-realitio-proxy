@@ -19,7 +19,7 @@ import {ICrossDomainMessenger} from "./interfaces/optimism/ICrossDomainMessenger
  */
 contract RealitioHomeProxyOptimism is IHomeArbitrationProxy {
     ICrossDomainMessenger public constant messenger = ICrossDomainMessenger(0x4200000000000000000000000000000000000007); // Precompile for L2 -> L1 communication, identical for all OP L2s
-    uint32 public constant MIN_GAS_LIMIT = 1500000; // Gas limit of the transaction call.
+    uint32 public constant MIN_GAS_LIMIT = 5000000; // Gas limit of the transaction call.
 
     /// @dev The address of the Realitio contract (v3.0 required). TRUSTED.
     IRealitio public immutable realitio;

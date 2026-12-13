@@ -1,5 +1,6 @@
 const { HOME_CHAIN_IDS } = require("./shared");
 const arbitrumProxy = require("./home/arbitrum.js");
+const bscProxy = require("./home/bsc.js");
 const gnosisProxy = require("./home/gnosis.js");
 const optimismProxy = require("./home/optimism.js");
 const polygonProxy = require("./home/polygon.js");
@@ -10,7 +11,7 @@ async function deployHomeProxy({ deployments, getChainId, ethers, config, networ
 
   const { deploy } = deployments;
   const chainId = await getChainId();
-  const proxyConfigs = [arbitrumProxy, gnosisProxy, optimismProxy, polygonProxy, zksyncProxy];
+  const proxyConfigs = [arbitrumProxy, bscProxy, gnosisProxy, optimismProxy, polygonProxy, zksyncProxy];
   const proxyConfig = proxyConfigs.find((config) => config.supportedChainIds.includes(Number(chainId)));
   if (!proxyConfig) {
     throw new Error(`No home proxy configuration supports chain ID ${chainId}`);

@@ -3326,6 +3326,9 @@ __metadata:
     "@kleros/dispute-resolver-interface-contract-0.7": "npm:@kleros/dispute-resolver-interface-contract@^2.0.0"
     "@kleros/dispute-resolver-interface-contract-0.8": "npm:@kleros/dispute-resolver-interface-contract@^8.0.0"
     "@kleros/ethereum-libraries": ^7.0.0
+    "@layerzerolabs/lz-evm-messagelib-v2": 3.0.168
+    "@layerzerolabs/lz-evm-protocol-v2": 3.0.168
+    "@layerzerolabs/oapp-evm": 0.4.1
     "@matterlabs/hardhat-zksync-deploy": ^1.6.0
     "@matterlabs/hardhat-zksync-solc": ^1.2.5
     "@matterlabs/hardhat-zksync-verify": ^1.7.1
@@ -3338,6 +3341,7 @@ __metadata:
     "@nomicfoundation/hardhat-toolbox": ^5.0.0
     "@nomicfoundation/hardhat-verify": ^2.0.12
     "@nomicfoundation/ignition-core": ^0.15.9
+    "@openzeppelin/contracts": 4.9.6
     "@reality.eth/contracts": ^3.2.30
     "@typechain/ethers-v6": ^0.5.1
     "@typechain/hardhat": ^9.1.0
@@ -3356,6 +3360,7 @@ __metadata:
     prettier-plugin-solidity: ^1.4.2
     solhint-community: ^4.0.1
     solhint-plugin-prettier: ^0.1.0
+    solidity-bytes-utils: 0.8.4
     solidity-coverage: ^0.8.14
     ts-node: ^10.9.2
     typechain: ^8.3.2
@@ -3416,7 +3421,7 @@ __metadata:
   resolution: "@kleros/cross-chain-realitio-sdk@workspace:sdk"
   dependencies:
     "@biomejs/biome": ^1.9.4
-    "@reality.eth/contracts": ^3.2.30
+    "@reality.eth/contracts": 3.2.34
     "@reality.eth/reality-eth-lib": ^3.4.34
     dotenv: ^16.5.0
     tsup: ^8.0.0
@@ -3478,6 +3483,54 @@ __metadata:
   version: 1.1.1
   resolution: "@kwsites/promise-deferred@npm:1.1.1"
   checksum: 07455477a0123d9a38afb503739eeff2c5424afa8d3dbdcc7f9502f13604488a4b1d9742fc7288832a52a6422cf1e1c0a1d51f69a39052f14d27c9a0420b6629
+  languageName: node
+  linkType: hard
+
+"@layerzerolabs/lz-evm-messagelib-v2@npm:3.0.168":
+  version: 3.0.168
+  resolution: "@layerzerolabs/lz-evm-messagelib-v2@npm:3.0.168"
+  peerDependencies:
+    "@arbitrum/nitro-contracts": ^1.1.0
+    "@axelar-network/axelar-gmp-sdk-solidity": ^5.6.4
+    "@chainlink/contracts-ccip": ^0.7.6
+    "@eth-optimism/contracts": ^0.6.0
+    "@layerzerolabs/lz-evm-protocol-v2": ^3.0.168
+    "@layerzerolabs/lz-evm-v1-0.7": ^3.0.168
+    "@openzeppelin/contracts": ^4.8.1 || ^5.0.0
+    "@openzeppelin/contracts-upgradeable": ^4.8.1 || ^5.0.0
+    hardhat-deploy: ^0.12.4
+    solidity-bytes-utils: ^0.8.0
+  peerDependenciesMeta:
+    "@arbitrum/nitro-contracts":
+      optional: true
+  checksum: 47725fcd95420d4369f721590ecb13e0c6a554baf6fd4f3097d3c2c81ecf5b59359dca6f59c13101f0eb2f6ffad6b8823354ba1eff284e34f02a8652dc0b5a2c
+  languageName: node
+  linkType: hard
+
+"@layerzerolabs/lz-evm-protocol-v2@npm:3.0.168":
+  version: 3.0.168
+  resolution: "@layerzerolabs/lz-evm-protocol-v2@npm:3.0.168"
+  peerDependencies:
+    "@openzeppelin/contracts": ^4.8.1 || ^5.0.0
+    "@openzeppelin/contracts-upgradeable": ^4.8.1 || ^5.0.0
+    hardhat-deploy: ^0.12.4
+    solidity-bytes-utils: ^0.8.0
+  checksum: 0b68ca2a6ae0af150955652ec63771bf3ef343c03da37dcba79015f95025003aa13b0c174f7e1c2587f3cd43e82879dbd91217ce93191f73fb9481e4573e2f76
+  languageName: node
+  linkType: hard
+
+"@layerzerolabs/oapp-evm@npm:0.4.1":
+  version: 0.4.1
+  resolution: "@layerzerolabs/oapp-evm@npm:0.4.1"
+  dependencies:
+    ethers: ^5.7.2
+  peerDependencies:
+    "@layerzerolabs/lz-evm-messagelib-v2": ^3.0.148
+    "@layerzerolabs/lz-evm-protocol-v2": ^3.0.148
+    "@layerzerolabs/lz-evm-v1-0.7": ^3.0.148
+    "@openzeppelin/contracts": ^4.8.1 || ^5.0.0
+    "@openzeppelin/contracts-upgradeable": ^4.8.1 || ^5.0.0
+  checksum: a1a6a0ff025be8dce0b36ef7559c056cfd210de04e4d96252cd51c0d33189b41d185f80493f7def5c943d0e88dd16321f9c3986e686cf4ac1a8eb6bdbfd30a9c
   languageName: node
   linkType: hard
 
@@ -4116,6 +4169,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@openzeppelin/contracts@npm:4.9.6":
+  version: 4.9.6
+  resolution: "@openzeppelin/contracts@npm:4.9.6"
+  checksum: 274b6e968268294f12d5ca4f0278f6e6357792c8bb4d76664f83dbdc325f780541538a127e6a6e97e4f018088b42f65952014dec9c745c0fa25081f43ef9c4bf
+  languageName: node
+  linkType: hard
+
 "@pkgjs/parseargs@npm:^0.11.0":
   version: 0.11.0
   resolution: "@pkgjs/parseargs@npm:0.11.0"
@@ -4202,6 +4262,15 @@ __metadata:
   version: 1.1.0
   resolution: "@protobufjs/utf8@npm:1.1.0"
   checksum: f9bf3163d13aaa3b6f5e6fbf37a116e094ea021c0e1f2a7ccd0e12a29e2ce08dafba4e8b36e13f8ed7397e1591610ce880ed1289af4d66cf4ace8a36a9557278
+  languageName: node
+  linkType: hard
+
+"@reality.eth/contracts@npm:3.2.34":
+  version: 3.2.34
+  resolution: "@reality.eth/contracts@npm:3.2.34"
+  dependencies:
+    ethers: ^5.8.0
+  checksum: 3c795bb1a6dc9475793ed2161bb292466b81ff4a9563b31ac219bd9b1e5f08c9b936e4a0e82a212abe525279c1f492ae6ce20043ee518190e0fde7a88845dee1
   languageName: node
   linkType: hard
 
@@ -10517,7 +10586,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ethers@npm:^5.8.0":
+"ethers@npm:^5.7.2, ethers@npm:^5.8.0":
   version: 5.8.0
   resolution: "ethers@npm:5.8.0"
   dependencies:
@@ -19452,6 +19521,13 @@ __metadata:
     prettier: ^3.0.0
     prettier-plugin-solidity: ^1.0.0
   checksum: 241caa07b9d1570117cf0cc56371cc81c69fb17706dbc68136dfb112279c8c1cf815dbaa70c146acd06876e16d9a7385312b63302f2381868c02c3bdfa23715b
+  languageName: node
+  linkType: hard
+
+"solidity-bytes-utils@npm:0.8.4":
+  version: 0.8.4
+  resolution: "solidity-bytes-utils@npm:0.8.4"
+  checksum: 3eb3d7628c60727e3c528fd4bf7a3427e2fb145b9793964605ccde81e774a4681f8778552670c7d95671a198387199e8fc1b042173449b044528284a508f9fc5
   languageName: node
   linkType: hard
 

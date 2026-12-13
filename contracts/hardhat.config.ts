@@ -45,10 +45,24 @@ const config: HardhatUserConfig = {
         homeArbitrum: "arbitrumSepolia",
         homeBase: "baseSepolia",
         homePolygon: "amoy",
+        homeBSC: "bscTestnet",
       },
       verify: {
         etherscan: {
           apiUrl: "https://api-sepolia.etherscan.io/api",
+          apiKey: process.env.ETHERSCAN_API_KEY,
+        },
+      },
+    },
+    bscTestnet: {
+      chainId: 97,
+      url: "https://bsc-testnet-rpc.publicnode.com",
+      accounts: [process.env.PRIVATE_KEY as string],
+      tags: ["home"],
+      companionNetworks: { foreign: "sepolia" },
+      verify: {
+        etherscan: {
+          apiUrl: "https://api.etherscan.io/v2/api?chainid=97",
           apiKey: process.env.ETHERSCAN_API_KEY,
         },
       },
@@ -165,10 +179,24 @@ const config: HardhatUserConfig = {
         homeBase: "base",
         homeArbitrum: "arbitrum",
         homePolygon: "polygon",
+        homeBSC: "bsc",
       },
       verify: {
         etherscan: {
           apiUrl: "https://api.etherscan.io/v2/api?chainid=1",
+          apiKey: process.env.ETHERSCAN_API_KEY,
+        },
+      },
+    },
+    bsc: {
+      chainId: 56,
+      url: "https://bsc-rpc.publicnode.com",
+      accounts: [process.env.PRIVATE_KEY as string],
+      tags: ["home"],
+      companionNetworks: { foreign: "mainnet" },
+      verify: {
+        etherscan: {
+          apiUrl: "https://api.etherscan.io/v2/api?chainid=56",
           apiKey: process.env.ETHERSCAN_API_KEY,
         },
       },
@@ -287,9 +315,27 @@ const config: HardhatUserConfig = {
       polygon: process.env.ETHERSCAN_API_KEY!,
       base: process.env.ETHERSCAN_API_KEY!,
       baseSepolia: process.env.ETHERSCAN_API_KEY!,
-      sepolia: process.env.ETHERSCAN_API_KEY!
+      sepolia: process.env.ETHERSCAN_API_KEY!,
+      bsc: process.env.ETHERSCAN_API_KEY!,
+      bscTestnet: process.env.ETHERSCAN_API_KEY!,
     },
      customChains: [
+      {
+        network: "bsc",
+        chainId: 56,
+        urls: {
+          apiURL: "https://api.etherscan.io/v2/api?chainid=56",
+          browserURL: "https://bscscan.com"
+        }
+      },
+      {
+        network: "bscTestnet",
+        chainId: 97,
+        urls: {
+          apiURL: "https://api.etherscan.io/v2/api?chainid=97",
+          browserURL: "https://testnet.bscscan.com"
+        }
+      },
       {
         network: "base",
         chainId: 8453,
